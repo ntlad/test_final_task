@@ -1,6 +1,7 @@
 # Build outputs and collected evidence are downloaded separately for submission.
 /target/
 /artifacts/
+/.allure/
 /.m2/
 /.playwright/
 /test-results/

@@ -1,6 +1,6 @@
 name: Checks
 
-run-name: "Checks: ${{ inputs.mode || 'preflight' }} · ${{ github.ref_name }}"
+run-name: "Checks: ${{ inputs.mode || 'full' }} · ${{ github.ref_name }}"
 
 on:
   push:
@@ -10,7 +10,7 @@ on:
       mode:
         description: RunChecks mode
         required: true
-        default: preflight
+        default: full
         type: choice
         options:
           - preflight
@@ -23,7 +23,7 @@ permissions:
 
 jobs:
   checks:
-    name: "RunChecks (${{ inputs.mode || 'preflight' }})"
+    name: "RunChecks (${{ inputs.mode || 'full' }})"
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     container:
@@ -32,9 +32,7 @@ jobs:
       run:
         shell: bash
     env:
-      # Bootstrap checks the environment only. Switch automatic runs to full
-      # together with the implementation of the ten assignment scenarios.
-      CHECK_MODE: ${{ inputs.mode || 'preflight' }}
+      CHECK_MODE: ${{ inputs.mode || 'full' }}
       PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
       WORKSHOP_MAVEN_REPO: /root/.m2/repository
 

@@ -2,6 +2,8 @@
 
 Нужны Java 21 и Maven 3.9+.
 
+Проверено на macOS 15.2: Java 21.0.13.1, Maven 3.9.9, Playwright 1.56.0.
+
 ## Подготовка
 
 ```bash
@@ -28,12 +30,13 @@ java tools/RunChecks.java smoke      # три основных сценария
 java tools/RunChecks.java failure    # проверка падения CI
 ```
 
-В тестах пока заглушки, поэтому `full` завершится с ошибкой. Для `smoke` ещё нужно выбрать три теста.
+В `full` входят 10 сценариев и 3 проверки окружения.
+В `smoke` — расчёт скидки, защита чужого заказа и создание с отменой через UI.
 Результаты сохраняются в `artifacts/`. Отчёт Allure: `mvn allure:serve`.
 
 ## CI
 
-На push и pull request GitHub Actions запускает `preflight`.
+На push и pull request GitHub Actions запускает `full`.
 Другой режим можно выбрать в **Actions → Checks → Run workflow**.
 Логи и отчёты доступны в **Artifacts** на странице запуска.
 

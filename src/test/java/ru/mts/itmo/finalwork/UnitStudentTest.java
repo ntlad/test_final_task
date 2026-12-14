@@ -1,28 +1,44 @@
 package ru.mts.itmo.finalwork;
-import org.junit.jupiter.api.*;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 @Tag("assignment")
 class UnitStudentTest {
-    @Test @Tag("unit") @DisplayName("UT01: Проверьте цену одной единицы: 1000 рублей.")
-    @Disabled("TODO: снимите после реализации сценария UT01")
-    void UT01_oneItemPrice() throws Exception {
-        // Проверьте цену одной единицы: 1000 рублей.
-        fail("TODO UT01: реализуйте assertions самостоятельно");
+    @Test
+    @Tag("unit")
+    @DisplayName("UT01: Одна единица стоит 1000 рублей")
+    void UT01_oneItemPrice() {
+        assertEquals(1000, OrderService.totalRub(1));
     }
 
-    @Test @Tag("unit") @DisplayName("UT02: Проверьте обе стороны границы скидки: количество 2 и 3. Один сценарий, даже при параметризации.")
-    @Disabled("TODO: снимите после реализации сценария UT02")
-    void UT02_discountBoundary() throws Exception {
-        // Проверьте обе стороны границы скидки: количество 2 и 3. Один сценарий, даже при параметризации.
-        fail("TODO UT02: реализуйте assertions самостоятельно");
+    @Test
+    @Tag("unit")
+    @Tag("smoke")
+    @DisplayName("UT02: Скидка начинается с трёх единиц")
+    void UT02_discountBoundary() {
+        assertAll(
+            () -> assertEquals(2000, OrderService.totalRub(2)),
+            () -> assertEquals(2700, OrderService.totalRub(3)),
+            () -> assertEquals(3600, OrderService.totalRub(4)),
+            () -> assertEquals(4500, OrderService.totalRub(5))
+        );
     }
 
-    @Test @Tag("unit") @DisplayName("UT03: Создайте Mockito mock OrderRepository. При количестве 0 ждите IllegalArgumentException и отсутствие обращений к репозиторию.")
-    @Disabled("TODO: снимите после реализации сценария UT03")
-    void UT03_invalidQuantityDoesNotWrite() throws Exception {
-        // Создайте Mockito mock OrderRepository. При количестве 0 ждите IllegalArgumentException и отсутствие обращений к репозиторию.
-        fail("TODO UT03: реализуйте assertions самостоятельно");
-    }
+    @Test
+    @Tag("unit")
+    @DisplayName("UT03: Неверное количество не доходит до репозитория")
+    void UT03_invalidQuantityDoesNotWrite() {
+        OrderRepository repository = mock(OrderRepository.class);
+        OrderService service = new OrderService(repository);
 
+        assertThrows(IllegalArgumentException.class,
+            () -> service.create("alice", "Книга", 0));
+
+        verifyNoInteractions(repository);
+    }
 }
