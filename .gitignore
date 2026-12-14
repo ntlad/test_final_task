@@ -1,0 +1,12 @@
+# Build outputs and collected evidence are downloaded separately for submission.
+/target/
+/artifacts/
+/.m2/
+/.playwright/
+/test-results/
+/playwright-report/
+
+# Local editor and operating system files.
+/.idea/
+*.iml
+.DS_Store

@@ -1,0 +1,115 @@
+name: Checks
+
+run-name: "Checks: ${{ inputs.mode || 'preflight' }} · ${{ github.ref_name }}"
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: RunChecks mode
+        required: true
+        default: preflight
+        type: choice
+        options:
+          - preflight
+          - full
+          - smoke
+          - failure
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: "RunChecks (${{ inputs.mode || 'preflight' }})"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container:
+      image: maven:3.9.9-eclipse-temurin-21
+    defaults:
+      run:
+        shell: bash
+    env:
+      # Bootstrap checks the environment only. Switch automatic runs to full
+      # together with the implementation of the ten assignment scenarios.
+      CHECK_MODE: ${{ inputs.mode || 'preflight' }}
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      WORKSHOP_MAVEN_REPO: /root/.m2/repository
+
+    steps:
+      - name: Check out the selected revision
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Record revision, run URL and environment
+        run: |
+          mkdir -p artifacts
+          {
+            printf 'mode=%s\n' "$CHECK_MODE"
+            printf 'sha=%s\n' "$GITHUB_SHA"
+            printf 'ref=%s\n' "$GITHUB_REF"
+            printf 'run_id=%s\n' "$GITHUB_RUN_ID"
+            printf 'run_attempt=%s\n' "$GITHUB_RUN_ATTEMPT"
+            printf 'run_url=%s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
+          } > artifacts/ci.properties
+          {
+            java -version
+            mvn -version
+            cat /etc/os-release
+          } > artifacts/environment.log 2>&1
+          cat artifacts/environment.log
+
+      - name: Compile tests and install the pinned Chromium
+        id: prepare
+        run: |
+          mvn -B -ntp "-Dmaven.repo.local=$WORKSHOP_MAVEN_REPO" \
+            test-compile exec:java \
+            -Dexec.mainClass=com.microsoft.playwright.CLI \
+            -Dexec.args="install --with-deps chromium" \
+            2>&1 | tee artifacts/setup.log
+
+      - name: Run checks and build Allure
+        id: checks
+        run: java tools/RunChecks.java "$CHECK_MODE"
+
+      - name: Add results to the run summary
+        if: ${{ always() }}
+        env:
+          PREPARE_OUTCOME: ${{ steps.prepare.outcome }}
+          CHECKS_OUTCOME: ${{ steps.checks.outcome }}
+        run: |
+          mkdir -p artifacts
+          {
+            printf 'prepare_outcome=%s\n' "$PREPARE_OUTCOME"
+            printf 'checks_outcome=%s\n' "$CHECKS_OUTCOME"
+          } >> artifacts/ci.properties
+          {
+            printf '## RunChecks: %s\n\n' "$CHECK_MODE"
+            printf 'Revision: `%s`\n\n' "$GITHUB_SHA"
+            printf 'Preparation: **%s**; checks: **%s**.\n\n' "$PREPARE_OUTCOME" "$CHECKS_OUTCOME"
+            if [ "$CHECK_MODE" = preflight ]; then
+              printf 'Preflight checks the environment only; assignment tests are not covered.\n\n'
+            fi
+            for summary in artifacts/*/summary.properties; do
+              if [ -f "$summary" ]; then
+                printf '```properties\n'
+                cat "$summary"
+                printf '```\n\n'
+              fi
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload logs, raw results and Allure even after failure
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: checks-${{ env.CHECK_MODE }}-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            artifacts/
+            target/surefire-reports/
+            target/allure-results/
