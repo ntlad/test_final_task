@@ -1,0 +1,18 @@
+[ {
+  "check" : "Задержанный список прежнего пользователя",
+  "time_utc" : "2026-12-14T21:59:35.834576Z",
+  "selected_user" : "bob",
+  "displayed_owner" : "alice",
+  "displayed_orders" : 16,
+  "original_authorization" : "Bearer student-alice",
+  "response_modified" : false
+}, {
+  "time_utc" : "2026-12-14T21:59:35.939439Z",
+  "check" : "Перезагрузка",
+  "result" : "Выбор пользователя возвращается к alice; детали очищены"
+}, {
+  "created_and_cancelled" : true,
+  "limitation" : "Не проверены реальная клавиатура и физическое устройство",
+  "time_utc" : "2026-12-14T21:59:36.426362Z",
+  "check" : "Touch emulation 390x844"
+} ]

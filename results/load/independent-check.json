@@ -1,0 +1,9 @@
+{
+  "requests": 100,
+  "errors": 0,
+  "error_rate": 0.0,
+  "p95_all_ms": 6.1,
+  "rps_from_rounded_seconds": 18.467220683287167,
+  "p95_method": "nearest rank ceil(0.95*N), includes all measured statuses",
+  "original_script_unchanged": true
+}

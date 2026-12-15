@@ -1,0 +1,21 @@
+{
+  "time_utc": "2026-12-14T22:08:20.548398+00:00",
+  "domain": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "observed_totals": [
+    1000,
+    2000,
+    2700,
+    3600,
+    4500
+  ],
+  "property": "0 < total(q) <= 1000*q; total strictly increases",
+  "holds": true,
+  "limitation": "The wrong boundary total [1000,2000,3000,3600,4500] also satisfies the property; exact UT02 is necessary.",
+  "wrong_boundary_also_satisfies": true
+}

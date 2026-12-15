@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-12-14T22:11:56.992331+00:00",
+  "source_sha": "be808155b549f8b7cc5c197421cbb20cb9aa39f9",
+  "base_url": "http://127.0.0.1:8090",
+  "alice_orders": 21,
+  "statuses": {
+    "NEW": 16,
+    "CANCELLED": 5
+  },
+  "profile": "100 GET /api/orders, 2 workers, both use student-alice, pacing 100 ms, 5 warmup excluded",
+  "command": [
+    "java",
+    "tools/LoadProbe.java",
+    "http://127.0.0.1:8090",
+    "100",
+    "2"
+  ],
+  "finished_utc": "2026-12-14T22:12:02.790449+00:00",
+  "directory": "artifacts/load_1797286317245",
+  "exit": 0
+}

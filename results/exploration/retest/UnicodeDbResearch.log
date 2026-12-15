@@ -1,0 +1,17 @@
+[ {
+  "time_utc" : "2026-12-14T22:03:23.955835Z",
+  "emoji_count" : 40,
+  "java_utf16_length" : 80,
+  "sql_result" : "OK",
+  "sql_char_length" : 80
+}, {
+  "time_utc" : "2026-12-14T22:03:23.960362Z",
+  "emoji_count" : 41,
+  "java_utf16_length" : 82,
+  "sql_result" : "22001"
+}, {
+  "time_utc" : "2026-12-14T22:03:23.960612Z",
+  "emoji_count" : 80,
+  "java_utf16_length" : 160,
+  "sql_result" : "22001"
+} ]

@@ -1,0 +1,23 @@
+[ {
+  "check" : "Задержанный список прежнего пользователя",
+  "time_utc" : "2026-12-14T22:03:26.122934Z",
+  "selected_user" : "bob",
+  "displayed_owner" : "alice",
+  "displayed_orders" : 17,
+  "original_authorization" : "Bearer student-alice",
+  "response_modified" : false
+}, {
+  "code" : "FORBIDDEN",
+  "time_utc" : "2026-12-14T22:03:26.326842Z",
+  "status" : 403,
+  "check" : "API защищает чужую строку после гонки"
+}, {
+  "time_utc" : "2026-12-14T22:03:26.339964Z",
+  "result" : "Выбор пользователя возвращается к alice; детали очищены",
+  "check" : "Перезагрузка"
+}, {
+  "time_utc" : "2026-12-14T22:03:26.820992Z",
+  "limitation" : "Не проверены реальная клавиатура и физическое устройство",
+  "created_and_cancelled" : true,
+  "check" : "Touch emulation 390x844"
+} ]

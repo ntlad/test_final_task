@@ -1,0 +1,17 @@
+{
+  "requests_recorded": 117,
+  "status_counts": {
+    "200": 59,
+    "201": 18,
+    "400": 22,
+    "401": 8,
+    "413": 2,
+    "405": 1,
+    "404": 3,
+    "403": 3,
+    "409": 1
+  },
+  "expected_status_mismatches": 0,
+  "source_unchanged": true,
+  "time_utc": "2026-12-14T22:10:54.516818+00:00"
+}

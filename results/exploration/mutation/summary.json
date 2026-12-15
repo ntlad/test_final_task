@@ -1,0 +1,19 @@
+{
+  "time_utc": "2026-12-14T22:07:27.560204+00:00",
+  "mutation": "quantity >= 3 -> quantity > 3",
+  "scope": "isolated temporary copy",
+  "command": [
+    "mvn",
+    "-B",
+    "-ntp",
+    "-Dmaven.repo.local=/private/tmp/test-final-runtime-wyuv9rgn/m2",
+    "test",
+    "-Dtest=UnitStudentTest#UT02_discountBoundary"
+  ],
+  "exit": 1,
+  "test": "UT02_discountBoundary",
+  "expected_total_for_3": 2700,
+  "mutant_total_for_3": 3000,
+  "killed": true,
+  "original_source_unchanged": true
+}

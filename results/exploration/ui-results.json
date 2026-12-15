@@ -1,0 +1,40 @@
+[ {
+  "check" : "Детали после отмены",
+  "id" : "4fda599e-60fe-4fbb-9243-279ccfb78bba",
+  "row_status" : "CANCELLED",
+  "details_status" : "NEW",
+  "stale" : true,
+  "time_utc" : "2026-12-14T21:55:24.270094Z"
+}, {
+  "check" : "Смена пользователя при задержанном GET деталей",
+  "id" : "4fda599e-60fe-4fbb-9243-279ccfb78bba",
+  "selected_user" : "bob",
+  "details_owner" : "alice",
+  "real_response_status" : 200,
+  "response_modified" : false,
+  "old_owner_visible" : true,
+  "time_utc" : "2026-12-14T21:55:24.785005Z"
+}, {
+  "check" : "Обычная смена пользователя",
+  "result" : "Список содержит только свои заказы",
+  "time_utc" : "2026-12-14T21:55:24.986488Z"
+}, {
+  "check" : "81 символ в UI",
+  "rows_unchanged" : true,
+  "status" : 400,
+  "time_utc" : "2026-12-14T21:55:25.045803Z"
+}, {
+  "check" : "HTML в названии",
+  "literal_text" : true,
+  "dialogs" : 0,
+  "img_elements" : 0,
+  "time_utc" : "2026-12-14T21:55:25.186276Z"
+}, {
+  "check" : "Viewport 390x844",
+  "dimensions" : {
+    "viewport" : 390,
+    "documentWidth" : 390
+  },
+  "limitation" : "Desktop Chromium emulation, not a physical phone",
+  "time_utc" : "2026-12-14T21:55:25.193262Z"
+} ]

@@ -1,0 +1,62 @@
+[ {
+  "status_value" : "NEW",
+  "actual" : "OK",
+  "time_utc" : "2026-12-14T21:59:31.170569Z",
+  "expected" : "OK",
+  "check" : "Нижняя допустимая граница",
+  "quantity" : "1"
+}, {
+  "status_value" : "CANCELLED",
+  "actual" : "OK",
+  "time_utc" : "2026-12-14T21:59:31.171334Z",
+  "expected" : "OK",
+  "check" : "Верхняя допустимая граница",
+  "quantity" : "5"
+}, {
+  "status_value" : "NEW",
+  "actual" : "23505",
+  "time_utc" : "2026-12-14T21:59:31.173328Z",
+  "expected" : "23505",
+  "check" : "Уникальность ID",
+  "quantity" : "1"
+}, {
+  "status_value" : "NEW",
+  "actual" : "23513",
+  "time_utc" : "2026-12-14T21:59:31.173648Z",
+  "expected" : "23513",
+  "check" : "Недопустимое количество -1",
+  "quantity" : "-1"
+}, {
+  "status_value" : "NEW",
+  "actual" : "23513",
+  "time_utc" : "2026-12-14T21:59:31.173819Z",
+  "expected" : "23513",
+  "check" : "Недопустимое количество 0",
+  "quantity" : "0"
+}, {
+  "status_value" : "NEW",
+  "actual" : "23513",
+  "time_utc" : "2026-12-14T21:59:31.173981Z",
+  "expected" : "23513",
+  "check" : "Недопустимое количество 6",
+  "quantity" : "6"
+}, {
+  "status_value" : "NEW",
+  "actual" : "23502",
+  "time_utc" : "2026-12-14T21:59:31.174159Z",
+  "expected" : "23502",
+  "check" : "Количество NULL",
+  "quantity" : "null"
+}, {
+  "status_value" : "PAID",
+  "actual" : "23513",
+  "time_utc" : "2026-12-14T21:59:31.174328Z",
+  "expected" : "23513",
+  "check" : "Недопустимый статус",
+  "quantity" : "1"
+}, {
+  "actual" : 2,
+  "time_utc" : "2026-12-14T21:59:31.177494Z",
+  "expected" : 2,
+  "check" : "Итоговое количество строк"
+} ]

@@ -1,0 +1,11 @@
+--- original/OrderService.java
++++ mutant/OrderService.java
+@@ -6,7 +6,7 @@
+     public OrderService(OrderRepository repository) { this.repository = repository; }
+     public static int totalRub(int quantity) {
+         if (quantity < 1 || quantity > 5) throw new IllegalArgumentException("Количество: целое число от 1 до 5");
+-        return quantity * 1000 * (quantity >= 3 ? 90 : 100) / 100;
++        return quantity * 1000 * (quantity > 3 ? 90 : 100) / 100;
+     }
+     public Order create(String owner, String title, Integer quantity) {
+         if (title == null || title.strip().isEmpty() || title.strip().length() > 80)

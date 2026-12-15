@@ -1,0 +1,30 @@
+{
+  "started_utc": "2026-12-14T21:51:25.389003+00:00",
+  "base_url": "http://127.0.0.1:8090",
+  "version": "1.0.0",
+  "source_sha": "be808155b549f8b7cc5c197421cbb20cb9aa39f9",
+  "charter": "Границы ввода, изоляция Алисы/Бориса, отмена и согласованность UI после смены пользователя и состояния заказа",
+  "planned_minutes": 20,
+  "finished_utc": "2026-12-14T22:11:56.965016+00:00",
+  "elapsed_seconds": 1231.576,
+  "http_requests_recorded": 117,
+  "confirmed_findings": [
+    "BUG-01",
+    "BUG-02"
+  ],
+  "questions": [
+    "Q-01"
+  ],
+  "source_unchanged": true,
+  "check_evidence": [
+    "http.jsonl",
+    "ui-results.json",
+    "db-results.json",
+    "ui-list-results.json",
+    "retest/ui-list-results.json",
+    "unicode-db-results.json",
+    "property-results.json",
+    "mutation/summary.json"
+  ],
+  "observation_evidence": "observations.jsonl"
+}

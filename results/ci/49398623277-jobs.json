@@ -1,0 +1,121 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 152041977739,
+      "run_id": 49398623277,
+      "workflow_name": "Checks: failure · main",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/ntlad/test_final_task/actions/runs/49398623277",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWTdTkM8AAAAjZmh3iw",
+      "head_sha": "be808155b549f8b7cc5c197421cbb20cb9aa39f9",
+      "url": "https://api.github.com/repos/ntlad/test_final_task/actions/jobs/152041977739",
+      "html_url": "https://github.com/ntlad/test_final_task/actions/runs/49398623277/job/152041977739",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-14T21:35:09Z",
+      "started_at": "2026-12-14T21:35:12Z",
+      "completed_at": "2026-12-14T21:36:39Z",
+      "name": "RunChecks (failure)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-14T21:35:12Z",
+          "completed_at": "2026-12-14T21:35:13Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-14T21:35:13Z",
+          "completed_at": "2026-12-14T21:35:22Z"
+        },
+        {
+          "name": "Check out the selected revision",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-14T21:35:22Z",
+          "completed_at": "2026-12-14T21:35:23Z"
+        },
+        {
+          "name": "Record revision, run URL and environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-14T21:35:23Z",
+          "completed_at": "2026-12-14T21:35:23Z"
+        },
+        {
+          "name": "Compile tests and install the pinned Chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-14T21:35:23Z",
+          "completed_at": "2026-12-14T21:35:55Z"
+        },
+        {
+          "name": "Run checks and build Allure",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 6,
+          "started_at": "2026-12-14T21:35:55Z",
+          "completed_at": "2026-12-14T21:36:32Z"
+        },
+        {
+          "name": "Add results to the run summary",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-14T21:36:32Z",
+          "completed_at": "2026-12-14T21:36:32Z"
+        },
+        {
+          "name": "Upload logs, raw results and Allure even after failure",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-14T21:36:32Z",
+          "completed_at": "2026-12-14T21:36:33Z"
+        },
+        {
+          "name": "Post Check out the selected revision",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-14T21:36:33Z",
+          "completed_at": "2026-12-14T21:36:34Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-14T21:36:34Z",
+          "completed_at": "2026-12-14T21:36:38Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-14T21:36:38Z",
+          "completed_at": "2026-12-14T21:36:38Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/ntlad/test_final_task/check-runs/152041977739",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000000003,
+      "runner_name": "GitHub Actions 1000000003",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

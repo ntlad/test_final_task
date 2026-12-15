@@ -1,0 +1,158 @@
+{
+  "base_revision": "48a7285336aae255eaf420a8e965e9e1e469e5ab",
+  "uncommitted_changes": true,
+  "started_utc": "2026-12-14T20:43:10.595221+00:00",
+  "environment": {
+    "os": "macOS 15.2 arm64",
+    "java": "Temurin 21.0.13.1+2",
+    "maven": "3.9.9",
+    "playwright": "1.56.0",
+    "chromium": "141.0.7390.37 (1194)",
+    "allure": "2.29.0"
+  },
+  "source_sha256": {
+    "pom.xml": "6b39ded5830af803dc6bba70c61bf82efae7bef6210085b40e3675407e7784c0",
+    "src/main/java/ru/mts/itmo/finalwork/App.java": "60bcfc2874650724b392a14033eb12f1cbf9e9b4969dbbe5d55ce9e3db3747e9",
+    "src/main/java/ru/mts/itmo/finalwork/Database.java": "a6a19b957b4780f5ce5927bc994258c4376ea2eb4d7b9f2d482dcfd1a3d4648f",
+    "src/main/java/ru/mts/itmo/finalwork/Order.java": "fa9bff1e330c6c4d1e36a16785daff6b130330a3f8e483141c28f894d712a64a",
+    "src/main/java/ru/mts/itmo/finalwork/OrderRepository.java": "ed7fff00121d3754baddc1a975488d44d62ca96f7bce898eb08f5f98598acfd6",
+    "src/main/java/ru/mts/itmo/finalwork/OrderService.java": "ae056b70ab7403953e0482f4220798c4b490aa10f6677e85d02b4ca94c3fc832",
+    "src/main/resources/index.html": "a159b776991473cb07e1373a5b19459513ff544ebf354df0cdf4e6086fba1b9d",
+    "src/test/java/ru/mts/itmo/finalwork/ApiStudentTest.java": "a0113d89492cf31a52a51e9762ab5afa7460e6e03925b1c75986baad8ade6c2c",
+    "src/test/java/ru/mts/itmo/finalwork/DbStudentTest.java": "d284ba50870a2410b82ad29147725c9d9675b7b8a717c7b2b8033c7cb56d851d",
+    "src/test/java/ru/mts/itmo/finalwork/EnvironmentTest.java": "74f68f445b2ca5d3d475efdfb5b915a1e4dbbe2aaea1be644185cc4cbe504a11",
+    "src/test/java/ru/mts/itmo/finalwork/TestSupport.java": "37c3ed4733b30050af084c1ce7ecee1171d5e5e70f6293a18057b159c44a8dcb",
+    "src/test/java/ru/mts/itmo/finalwork/UiStudentTest.java": "e9cb5178647bd0fd4388e1edefe3b93cec0a41b3d6cb253bed3956110d9bcf77",
+    "src/test/java/ru/mts/itmo/finalwork/UnitStudentTest.java": "28a377ae97e3b896887582f740667ee2218ea7f10907c33b5e5e629dfe79054a",
+    "src/test/resources/junit-platform.properties": "38cd198fa1b94302fbd2f1c5a45242eee8c872e68e1c4eede55548ebade65579",
+    "tools/LoadProbe.java": "a00ceae75cf2b4adb9f8f3b72df09311d0efecfcba94db10a681253a97a4e64d",
+    "tools/RunChecks.java": "a75d7cdc07b109ee713b4095dfed229fbcf203a1d415dd88d1423be2d8761d38"
+  },
+  "setup_note": "Earlier preflight_1797280516471 passed all 3 tests, but Allure download stalled and was interrupted. The same Allure 2.29.0 archive was downloaded from Maven Central, checked against SHA256 and extracted into the standard ignored .allure cache.",
+  "runs": [
+    {
+      "mode": "preflight",
+      "command": [
+        "java",
+        "tools/RunChecks.java",
+        "preflight"
+      ],
+      "exit": 0,
+      "directory": "artifacts/preflight_1797280990938",
+      "summary": {
+        "mode": "preflight",
+        "exit": "0",
+        "maven_exit": "0",
+        "allure_exit": "0",
+        "tests": "3",
+        "passed": "3",
+        "skipped": "0",
+        "failed": "0",
+        "seconds": "4.337",
+        "scenario_ids": "",
+        "missing_ids": "API01,API02,API03,DB01,DB02,UI01,UI02,UT01,UT02,UT03"
+      },
+      "archive": "results/local/preflight.zip"
+    },
+    {
+      "mode": "full",
+      "command": [
+        "java",
+        "tools/RunChecks.java",
+        "full"
+      ],
+      "exit": 0,
+      "directory": "artifacts/full_1797280998540",
+      "summary": {
+        "mode": "full",
+        "exit": "0",
+        "maven_exit": "0",
+        "allure_exit": "0",
+        "tests": "13",
+        "passed": "13",
+        "skipped": "0",
+        "failed": "0",
+        "seconds": "4.908",
+        "scenario_ids": "API01,API02,API03,DB01,DB02,UI01,UI02,UT01,UT02,UT03",
+        "missing_ids": ""
+      },
+      "archive": "results/local/full-1.zip"
+    },
+    {
+      "mode": "smoke",
+      "command": [
+        "java",
+        "tools/RunChecks.java",
+        "smoke"
+      ],
+      "exit": 0,
+      "directory": "artifacts/smoke_1797281005915",
+      "summary": {
+        "mode": "smoke",
+        "exit": "0",
+        "maven_exit": "0",
+        "allure_exit": "0",
+        "tests": "3",
+        "passed": "3",
+        "skipped": "0",
+        "failed": "0",
+        "seconds": "3.675",
+        "scenario_ids": "API03,UI01,UT02",
+        "missing_ids": "API01,API02,DB01,DB02,UI02,UT01,UT03"
+      },
+      "archive": "results/local/smoke.zip"
+    },
+    {
+      "mode": "failure",
+      "command": [
+        "java",
+        "tools/RunChecks.java",
+        "failure"
+      ],
+      "exit": 1,
+      "directory": "artifacts/failure_1797281011976",
+      "summary": {
+        "mode": "failure",
+        "exit": "1",
+        "maven_exit": "1",
+        "allure_exit": "0",
+        "tests": "13",
+        "passed": "12",
+        "skipped": "0",
+        "failed": "1",
+        "seconds": "4.677",
+        "scenario_ids": "API01,API02,API03,DB01,DB02,UI01,UI02,UT01,UT02,UT03",
+        "missing_ids": ""
+      },
+      "expected_failure_verified": true,
+      "archive": "results/local/failure.zip"
+    },
+    {
+      "mode": "full",
+      "command": [
+        "java",
+        "tools/RunChecks.java",
+        "full"
+      ],
+      "exit": 0,
+      "directory": "artifacts/full_1797281019217",
+      "summary": {
+        "mode": "full",
+        "exit": "0",
+        "maven_exit": "0",
+        "allure_exit": "0",
+        "tests": "13",
+        "passed": "13",
+        "skipped": "0",
+        "failed": "0",
+        "seconds": "4.630",
+        "scenario_ids": "API01,API02,API03,DB01,DB02,UI01,UI02,UT01,UT02,UT03",
+        "missing_ids": ""
+      },
+      "archive": "results/local/full-2.zip"
+    }
+  ],
+  "finished_utc": "2026-12-14T20:43:45.900278+00:00",
+  "source_matches_commit": "be808155b549f8b7cc5c197421cbb20cb9aa39f9",
+  "attribution_note": "Local runs preceded the Add tests commit; SHA256 of every application/test/tool input matches that commit."
+}
