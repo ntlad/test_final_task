@@ -42,6 +42,14 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Restore Maven dependencies
+        uses: actions/cache@v5
+        with:
+          path: ${{ env.WORKSHOP_MAVEN_REPO }}
+          key: maven-${{ runner.os }}-temurin21-${{ hashFiles('pom.xml') }}
+          restore-keys: |
+            maven-${{ runner.os }}-temurin21-
+
       - name: Record revision, run URL and environment
         run: |
           mkdir -p artifacts
@@ -64,7 +72,7 @@ jobs:
         id: prepare
         run: |
           mvn -B -ntp "-Dmaven.repo.local=$WORKSHOP_MAVEN_REPO" \
-            test-compile exec:java \
+            test-compile org.codehaus.mojo:exec-maven-plugin:3.5.0:java \
             -Dexec.mainClass=com.microsoft.playwright.CLI \
             -Dexec.args="install --with-deps chromium" \
             2>&1 | tee artifacts/setup.log
